@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Happy Birthday Baby ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Georgia,serif;
+ background:linear-gradient(135deg,#ffe0ec,#fff0f5,#ffd6e7);
+ color:#9b2454;text-align:center;overflow-x:hidden;
+}
+.screen{
+ display:none;min-height:100vh;padding:25px 15px;
+ position:relative;overflow:hidden;
+}
+.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+h1{font-size:32px}
+h2{font-size:25px}
+p{font-size:19px;line-height:1.6}
+button{
+ border:0;padding:13px 25px;margin:10px;
+ border-radius:30px;background:#e83e80;color:white;
+ font-size:17px;cursor:pointer;box-shadow:0 4px 12px #d66b94;
+}
+input{
+ padding:13px;border:2px solid #e83e80;border-radius:20px;
+ font-size:18px;text-align:center;margin:12px;
+}
+.heart{
+ position:fixed;top:-30px;color:#ff4d88;font-size:22px;
+ animation:fall 7s linear infinite;pointer-events:none;z-index:5;
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+.cake{font-size:100px;animation:bounce 1s infinite alternate}
+.candles{font-size:35px}
+@keyframes bounce{to{transform:translateY(-12px)}}
+.envelope{font-size:120px;cursor:pointer;animation:bounce 1s infinite alternate}
+.letter{
+ display:none;background:#fff8fb;border:2px solid #f3a3c1;
+ border-radius:20px;padding:25px;max-width:550px;
+ box-shadow:0 5px 20px #e7a1bb;
+}
+.photo{
+ width:min(85vw,450px);height:min(60vh,480px);
+ object-fit:contain;border:7px solid white;border-radius:20px;
+ box-shadow:0 5px 20px #d98ba9;background:#fff;
+}
+.slide-title{margin-bottom:15px}
+
+/* Final birthday background */
+#answerScreen{background:linear-gradient(135deg,#ffe1ec,#fff0f5,#ffd4e6)}
+.birthday-background{
+ position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+}
+.birthday-word{
+ position:absolute;width:100%;text-align:center;
+ color:rgba(194,24,91,.25);font-size:25px;font-weight:bold;
+ white-space:nowrap;text-shadow:0 0 5px #fff;
+ animation:birthdayFloat 9s linear infinite;
+}
+@keyframes birthdayFloat{
+ 0%{transform:translateY(110vh) rotate(-5deg)}
+ 100%{transform:translateY(-120px) rotate(5deg)}
+}
+.party-title,.party-message,.teddy-stage,#answerScreen button{
+ position:relative;z-index:2;
+}
+
+/* Teddy couple */
+.teddy-stage{
+ width:100%;max-width:650px;height:310px;
+ display:flex;justify-content:space-around;align-items:center;
+ position:relative;overflow:hidden;z-index:2;
+}
+.teddy{width:140px;height:220px;position:relative}
+.boy{animation:boyEnter 2s ease-out forwards,dance .7s 2s infinite alternate}
+.girl{animation:girlEnter 2s ease-out forwards,dance .7s 2s infinite alternate}
+@keyframes boyEnter{from{transform:translateX(-300px)}to{transform:translateX(0)}}
+@keyframes girlEnter{from{transform:translateX(300px)}to{transform:translateX(0)}}
+@keyframes dance{from{rotate:-8deg;translate:0 0}to{rotate:8deg;translate:0 -12px}}
+.ear{
+ position:absolute;width:48px;height:48px;border-radius:50%;
+ top:5px;background:#9b603e;border:5px solid #754329;
+}
+.ear.left{left:4px}.ear.right{right:4px}
+.girl .ear{background:#f5a5bd;border-color:#d76c91}
+.head{
+ position:absolute;width:112px;height:105px;left:14px;top:22px;
+ border-radius:50%;background:#a96b47;border:5px solid #754329;z-index:2;
+}
+.girl .head{background:#ffc0d2;border-color:#d76c91}
+.eye{
+ position:absolute;top:40px;width:9px;height:12px;
+ border-radius:50%;background:#292020;
+}
+.eye.one{left:29px}.eye.two{right:29px}
+.muzzle{
+ position:absolute;width:45px;height:32px;background:#f5d4bb;
+ border-radius:50%;left:29px;top:58px;
+}
+.girl .muzzle{background:#ffe5ec}
+.nose{
+ position:absolute;width:13px;height:9px;background:#5b3026;
+ border-radius:50%;left:16px;top:7px;
+}
+.body{
+ position:absolute;width:95px;height:95px;left:23px;top:117px;
+ border-radius:45%;background:#a96b47;border:5px solid #754329;
+}
+.girl .body{background:#ffc0d2;border-color:#d76c91}
+.belly{
+ position:absolute;width:52px;height:55px;background:#f5d4bb;
+ border-radius:50%;top:15px;left:17px;
+}
+.girl .belly{background:#ffe5ec}
+.arm{
+ position:absolute;width:28px;height:65px;top:125px;
+ border-radius:30px;background:#a96b47;border:4px solid #754329;
+}
+.girl .arm{background:#ffc0d2;border-color:#d76c91}
+.arm.left{left:0;rotate:25deg}.arm.right{right:0;rotate:-25deg}
+.leg{
+ position:absolute;width:35px;height:38px;top:195px;
+ border-radius:40%;background:#754329;
+}
+.leg.left{left:27px}.leg.right{right:27px}
+.girl .leg{background:#d76c91}
+.bow{position:absolute;top:-13px;left:42px;font-size:34px;z-index:4}
+.kiss{
+ position:absolute;font-size:30px;z-index:3;
+ animation:sendKiss 2s infinite;
+}
+@keyframes sendKiss{
+ 0%{opacity:0;transform:translate(0,0) scale(.5)}
+ 30%{opacity:1}
+ 100%{opacity:0;transform:translate(130px,-70px) scale(1.5)}
+}
+@media(max-width:500px){
+ h1{font-size:27px}.teddy-stage{height:280px}
+ .teddy{transform:scale(.85)}
+}
+</style>
+</head>
+
+<body>
+
+<section id="dateScreen" class="screen active">
+ <h1>❤️ A Special Birthday Surprise ❤️</h1>
+ <p>Enter Your Special Date Baby 🥰</p>
+ <input type="password" id="dateInput" placeholder="DDMM">
+ <button onclick="unlock()">Unlock My Surprise ❤️</button>
+</section>
+
+<section id="cakeScreen" class="screen">
+ <h1>Happy Birthday Baby 😘😘❤️</h1>
+ <h2>Many Many Happy Returns of the Day! ❤️</h2>
+ <div class="cake">🎂</div>
+ <div class="candles" id="candles">🕯️ 🕯️ 🕯️</div>
+ <p>Make a wish and blow the candles! 🥰</p>
+ <button onclick="blowCandles()">Blow The Candles 🕯️</button>
+</section>
+
+<section id="envelopeScreen" class="screen">
+ <h1>A Little Surprise For You 💌</h1>
+ <div class="envelope" onclick="openLetter()">💌</div>
+ <p>Click the envelope Baby ❤️</p>
+ <div class="letter" id="letter">
+  <h2>A Special Letter For You 💌</h2>
+  <h2>Dear Madam Ji 🥰</h2>
+  <p>
+   Happy Birthday meri jaan! ❤️<br>
+   Aap meri life ka sabse beautiful part ho.
+   Aapki smile meri favourite hai aur aapka saath
+   mere liye sabse special hai.
+   Main hamesha aapko khush dekhna chahta hoon.
+   Har birthday aapke liye aur bhi special ho.
+   I am lucky to have you in my life. ❤️
+  </p>
+  <h2>I Love You Baby! ❤️😘</h2>
+  <p>Forever Yours 💕</p>
+  <button onclick="showGirlPhotos()">Next Surprise ❤️</button>
+ </div>
+</section>
+
+<section id="girlScreen" class="screen">
+ <h1 class="slide-title">My Beautiful Girl ❤️</h1>
+ <img id="girlPhoto" class="photo" src="photos/photos1.jpeg">
+ <p>Every picture is my favourite! 🥰</p>
+ <button id="girlMusicButton" onclick="toggleMusic(this)">⏸ Pause Music</button>
+ <button onclick="showCouplePhotos()">Next ❤️</button>
+</section>
+
+<section id="coupleScreen" class="screen">
+ <h1 class="slide-title">Our Beautiful Memories ❤️</h1>
+ <img id="couplePhoto" class="photo" src="couple/couple1.jpeg">
+ <p>Our memories are my favourite! 🥹❤️</p>
+ <button id="coupleMusicButton" onclick="toggleMusic(this)">⏸ Pause Music</button>
+ <button onclick="backToGirl()">⬅ Back</button>
+ <button onclick="showQuestion()">One More Surprise 💍</button>
+</section>
+
+<section id="questionScreen" class="screen">
+ <h1>Will You Stay With Me Forever? 💍</h1>
+ <p>You are my favourite person Baby! ❤️</p>
+ <button onclick="showLoveResult('yes')">YES ❤️</button>
+ <button onclick="showLoveResult('no')">NO 🙈</button>
+</section>
+
+<section id="answerScreen" class="screen">
+ <div class="birthday-background" id="birthdayBackground"></div>
+ <h1 class="party-title" id="answerHeading">I Love You Baby! ❤️😘</h1>
+ <p class="party-message" id="answerMessage"></p>
+
+ <div class="teddy-stage">
+  <div class="teddy boy">
+   <div class="ear left"></div><div class="ear right"></div>
+   <div class="head">
+    <div class="eye one"></div><div class="eye two"></div>
+    <div class="muzzle"><div class="nose"></div></div>
+   </div>
+   <div class="body"><div class="belly"></div></div>
+   <div class="arm left"></div><div class="arm right"></div>
+   <div class="leg left"></div><div class="leg right"></div>
+  </div>
+
+  <div class="teddy girl">
+   <div class="ear left"></div><div class="ear right"></div>
+   <div class="head">
+    <div class="bow">🎀</div>
+    <div class="eye one"></div><div class="eye two"></div>
+    <div class="muzzle"><div class="nose"></div></div>
+   </div>
+   <div class="body"><div class="belly"></div></div>
+   <div class="arm left"></div><div class="arm right"></div>
+   <div class="leg left"></div><div class="leg right"></div>
+  </div>
+
+  <div class="kiss" style="top:100px;left:35%">😘</div>
+  <div class="kiss" style="top:150px;left:40%;animation-delay:1s">💋</div>
+  <div class="kiss" style="top:80px;left:45%;animation-delay:2s">😘</div>
+ </div>
+ <button onclick="backToCouple()">Back ❤️</button>
+</section>
+
+<audio id="girlSong" src="song.mp3" loop></audio>
+<audio id="coupleSong" src="song2.mp3" loop></audio>
+
+<script>
+
+// PHOTO COUNT
+const GIRL_PHOTO_COUNT = 27;
+const COUPLE_PHOTO_COUNT = 10;
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+function stopSongs(){
+ document.getElementById("girlSong").pause();
+ document.getElementById("coupleSong").pause();
+}
+
+function unlock(){
+ let date=document.getElementById("dateInput").value.trim();
+ if(date==="0101"){
+  showScreen("cakeScreen");
+ }else{
+  alert("Wrong Date Baby! Try Again ❤️");
+ }
+}
+
+function blowCandles(){
+ document.getElementById("candles").innerHTML="💨 💨 💨";
+ setTimeout(()=>showScreen("envelopeScreen"),1000);
+}
+
+function openLetter(){
+ document.getElementById("letter").style.display="block";
+ document.querySelector(".envelope").style.display="none";
+}
+
+let girlIndex=1;
+let coupleIndex=1;
+let girlTimer;
+let coupleTimer;
+
+function startGirlTimer(){
+ clearInterval(girlTimer);
+
+ girlTimer=setInterval(()=>{
+  girlIndex++;
+  if(girlIndex>GIRL_PHOTO_COUNT)girlIndex=1;
+  document.getElementById("girlPhoto").src="photos/photos"+girlIndex+".jpeg";
+ },3000);
+}
+
+function startCoupleTimer(){
+ clearInterval(coupleTimer);
+
+ coupleTimer=setInterval(()=>{
+  coupleIndex++;
+  if(coupleIndex>COUPLE_PHOTO_COUNT)coupleIndex=1;
+  document.getElementById("couplePhoto").src="couple/couple"+coupleIndex+".jpeg";
+ },3000);
+}
+
+function showGirlPhotos(){
+ stopSongs();
+ clearInterval(coupleTimer);
+ showScreen("girlScreen");
+
+ girlIndex=1;
+ document.getElementById("girlPhoto").src="photos/photos1.jpeg";
+
+ let song=document.getElementById("girlSong");
+ song.play().catch(()=>{});
+
+ document.getElementById("girlMusicButton").innerText="⏸ Pause Music";
+ startGirlTimer();
+}
+
+function showCouplePhotos(){
+ stopSongs();
+ clearInterval(girlTimer);
+ showScreen("coupleScreen");
+
+ coupleIndex=1;
+ document.getElementById("couplePhoto").src="couple/couple1.jpeg";
+
+ let song=document.getElementById("coupleSong");
+ song.play().catch(()=>{});
+
+ document.getElementById("coupleMusicButton").innerText="⏸ Pause Music";
+ startCoupleTimer();
+}
+
+function toggleMusic(button){
+ let song;
+
+ if(document.getElementById("girlScreen").classList.contains("active")){
+  song=document.getElementById("girlSong");
+ }else{
+  song=document.getElementById("coupleSong");
+ }
+
+ if(song.paused){
+  song.play().then(()=>{
+   button.innerText="⏸ Pause Music";
+  }).catch(()=>{});
+ }else{
+  song.pause();
+  button.innerText="▶ Play Music";
+ }
+}
+
+function backToGirl(){
+ stopSongs();
+ clearInterval(coupleTimer);
+ showScreen("girlScreen");
+
+ let song=document.getElementById("girlSong");
+ song.play().catch(()=>{});
+
+ document.getElementById("girlMusicButton").innerText="⏸ Pause Music";
+ startGirlTimer();
+}
+
+function showQuestion(){
+ stopSongs();
+ clearInterval(coupleTimer);
+ clearInterval(girlTimer);
+ showScreen("questionScreen");
+}
+
+function createBirthdayBackground(){
+ let background=document.getElementById("birthdayBackground");
+ background.innerHTML="";
+
+ for(let i=0;i<30;i++){
+  let word=document.createElement("div");
+  word.className="birthday-word";
+  word.innerText="HAPPY BIRTHDAY 🎂 HAPPY BIRTHDAY";
+  word.style.left=Math.random()*100+"%";
+  word.style.animationDelay=Math.random()*9+"s";
+  word.style.animationDuration=(7+Math.random()*5)+"s";
+  background.appendChild(word);
+ }
+}
+
+function showLoveResult(choice){
+ stopSongs();
+ clearInterval(girlTimer);
+ clearInterval(coupleTimer);
+ showScreen("answerScreen");
+ createBirthdayBackground();
+
+ if(choice==="yes"){
+  document.getElementById("answerHeading").innerText="I Love You Baby! ❤️😘";
+  document.getElementById("answerMessage").innerText=
+  "You Said YES! 🥹❤️ You Are My Happiness Baby! 🥰";
+ }else{
+  document.getElementById("answerHeading").innerText="I Love You Baby! ❤️😘";
+  document.getElementById("answerMessage").innerText=
+  "Yesa Naa Sochna Baby! 😂❤️ Ab Toh Saath Rehna Hi Padega, Koi Option Nahi Hai Darling! 😘";
+ }
+}
+
+function backToCouple(){
+ stopSongs();
+ clearInterval(girlTimer);
+ showScreen("coupleScreen");
+
+ let song=document.getElementById("coupleSong");
+ song.play().catch(()=>{});
+
+ document.getElementById("coupleMusicButton").innerText="⏸ Pause Music";
+ startCoupleTimer();
+}
+
+setInterval(()=>{
+ let heart=document.createElement("div");
+ heart.className="heart";
+ heart.innerHTML=["❤️","💕","💖","💗","💘"][Math.floor(Math.random()*5)];
+ heart.style.left=Math.random()*100+"%";
+ heart.style.animationDuration=(4+Math.random()*5)+"s";
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),9000);
+},500);
+
+</script>
+
+</body>
+</html>
